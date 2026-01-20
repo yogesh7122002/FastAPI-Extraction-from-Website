@@ -1,0 +1,5 @@
+FE/FE/node_modules/
+BE/.venv
+FE/FE/eslint.config.js
+FE/FE/package-lock.json
+BE/__pycache__/

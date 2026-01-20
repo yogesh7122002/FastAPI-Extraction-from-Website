@@ -1,0 +1,16 @@
+FROM postgres:16-bookworm
+
+# Install Postgres extensions - pgvector for embeddings and postgresql-contrib for cron
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    postgresql-contrib-16 \
+    postgresql-16-pgvector \
+    && rm -rf /var/lib/apt/lists/*
+
+# custom postgres config (optional)
+COPY custom_pg_config.conf /etc/postgresql/postgresql.conf
+
+# Default environment variables
+ENV POSTGRES_USER=postgres
+ENV POSTGRES_PASSWORD=mypassword
+ENV POSTGRES_DB=postgres
+ENV POSTGRES_CONFIG_FILE=/etc/postgresql/postgresql.conf
